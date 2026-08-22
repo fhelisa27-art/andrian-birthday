@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Andrian 💜</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:"Trebuchet MS", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 15% 15%, #f3eaff 0%, transparent 28%),
+        radial-gradient(circle at 85% 80%, #dfcaff 0%, transparent 30%),
+        linear-gradient(135deg,#a98bd9,#c3a7eb,#eadfff);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* cahaya background */
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:0;
+}
+
+body::before{
+    width:280px;
+    height:280px;
+    background:white;
+    opacity:.13;
+    filter:blur(80px);
+    top:15%;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+body::after{
+    width:180px;
+    height:180px;
+    background:#fff;
+    opacity:.08;
+    filter:blur(60px);
+    right:-50px;
+    top:45%;
+}
+
+/* love-love jatuh */
+
+.heart{
+    position:fixed;
+    top:-40px;
+    z-index:1;
+    animation:jatuh linear infinite;
+    opacity:.75;
+    pointer-events:none;
+}
+
+@keyframes jatuh{
+    0%{
+        transform:translateY(-40px) rotate(0deg);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* sparkle */
+
+.sparkle{
+    position:fixed;
+    z-index:1;
+    pointer-events:none;
+    animation:kelapkelip 2s infinite ease-in-out;
+}
+
+@keyframes kelapkelip{
+    0%,100%{
+        opacity:.2;
+        transform:scale(.7);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.2);
+    }
+}
+
+/* container */
+
+.container{
+    position:relative;
+    z-index:2;
+    max-width:700px;
+    margin:auto;
+    padding:60px 20px 80px;
+    text-align:center;
+}
+
+/* pembuka */
+
+.small{
+    font-size:13px;
+    letter-spacing:3px;
+    opacity:.85;
+    margin-bottom:15px;
+}
+
+h1{
+    font-size:44px;
+    margin:5px 0;
+    text-shadow:0 0 25px rgba(255,255,255,.5);
+}
+
+.name{
+    font-size:30px;
+    margin-top:10px;
+    font-weight:bold;
+    text-shadow:0 0 15px rgba(255,255,255,.3);
+}
+
+.subtitle{
+    font-size:16px;
+    line-height:1.8;
+    min-height:58px;
+    margin:20px auto 0;
+    max-width:560px;
+    opacity:.95;
+}
+
+/* tombol */
+
+button{
+    margin-top:28px;
+    padding:16px 30px;
+    border:0;
+    border-radius:50px;
+    background:rgba(255,255,255,.92);
+    color:#8055bd;
+    font-size:16px;
+    font-weight:bold;
+    box-shadow:0 10px 30px rgba(70,35,120,.25);
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.04);
+    box-shadow:0 14px 35px rgba(70,35,120,.3);
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+/* surat */
+
+.surat{
+    display:none;
+    margin-top:38px;
+    padding:32px 25px;
+    border-radius:30px;
+    background:rgba(255,255,255,.17);
+    border:1px solid rgba(255,255,255,.4);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    box-shadow:0 18px 50px rgba(60,30,100,.22);
+    text-align:left;
+    animation:muncul .9s ease;
+}
+
+@keyframes muncul{
+    from{
+        opacity:0;
+        transform:translateY(35px) scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.surat h2{
+    text-align:center;
+    font-size:25px;
+    margin-top:0;
+    margin-bottom:28px;
+}
+
+.surat p{
+    font-size:16px;
+    line-height:1.9;
+    margin:0 0 20px;
+}
+
+.center{
+    text-align:center;
+}
+
+.final{
+    font-size:22px !important;
+    font-weight:bold;
+    text-align:center;
+    margin-top:30px !important;
+    line-height:1.7 !important;
+}
+
+/* dekorasi surat */
+
+.divider{
+    text-align:center;
+    font-size:18px;
+    opacity:.8;
+    margin:22px 0;
+}
+
+/* footer */
+
+.footer{
+    margin-top:45px;
+    font-size:13px;
+    opacity:.75;
+    letter-spacing:.5px;
+}
+
+/* mobile */
+
+@media(max-width:500px){
+
+    .container{
+        padding:50px 16px 70px;
+    }
+
+    h1{
+        font-size:37px;
+    }
+
+    .name{
+        font-size:26px;
+    }
+
+    .subtitle{
+        font-size:15px;
+    }
+
+    .surat{
+        padding:27px 20px;
+        border-radius:25px;
+    }
+
+    .surat p{
+        font-size:15px;
+        line-height:1.85;
+    }
+
+    .final{
+        font-size:20px !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="small">
+        A LITTLE SURPRISE FOR YOU 🤍
+    </div>
+
+    <h1>
+        Happy Birthday 🎂
+    </h1>
+
+    <div class="name">
+        Andrian 💜
+    </div>
+
+    <div class="subtitle" id="typing"></div>
+
+    <button onclick="bukaSurat()">
+        💌 buka sesuatu buat kamu
+    </button>
+
+    <div class="surat" id="surat">
+
+        <h2>
+            💜 for you, Andrian 💜
+        </h2>
+
+        <p>
+            happy birthdayyy sayanggg 🥺🤍
+        </p>
+
+        <p>
+            selamat ulang tahun yang ke 23 yaaa, Honey Farizki Andrian Hermawan.
+            akhirnyaa umur kamu nambah lagii 😭😭
+        </p>
+
+        <p>
+            aku cuma mau bilang makasihh. makasih karena udah hadir di hidup aku,
+            makasih karena udah mau kenal sama aku, udah mau dengerin cerita2 aku,
+            keluhan aku, omongan random aku, dan semua hal kecil yang kadang bahkan
+            gak penting tapi tetep aku ceritain ke kamu 😭
+        </p>
+
+        <p>
+            aku tauu kita gak selalu baik2 aja. kita pernah seneng bareng,
+            ketawa bareng, saling manjain, tapi kita juga pernah berantem,
+            salah paham, kesel satu sama lain, bahkan mungkin pernah ada saat
+            dimana kita sama2 capek.
+        </p>
+
+        <p>
+            tapi aku bersyukur banget sampai hari ini kita masih disini.
+            masih sama2, masih saling cari, masih saling cerita, dan masih
+            punya rasa sayang yang sama.
+        </p>
+
+        <p>
+            di umur kamu yang ke 23 ini aku berharap banget semoga hidup kamu
+            kedepannya jauh lebih baik. semoga semua urusan kamu dilancarin,
+            rezeki kamu dimudahin, kesehatan kamu selalu dijaga, dan semua
+            hal yang selama ini kamu perjuangin bisa perlahan tercapai.
+        </p>
+
+        <p>
+            aku juga berharap kamu jangan terlalu keras sama diri kamu sendiri.
+            kamu gak harus selalu kuat. kamu gak harus selalu punya jawaban
+            buat semuanya. kalo capek, istirahat. kalo lagi berat, pelan2 aja.
+            kamu masih punya banyak waktu buat tumbuh dan jadi versi diri kamu
+            yang kamu mau.
+        </p>
+
+        <p>
+            aku bangga sama kamu. mungkin aku gak selalu bilang,
+            mungkin kadang aku malah lebih sering bikin kamu kesel 😭
+            tapi aku beneran bangga sama semua hal yang udah kamu lewatin
+            sampai kamu bisa ada di umur 23 ini.
+        </p>
+
+        <p>
+            aku pengen liat kamu berhasil. pengen liat kamu dapetin apa yang
+            kamu mau. pengen liat kamu suatu hari nanti bisa senyum sambil
+            bilang "akhirnya aku berhasil."
+        </p>
+
+        <p>
+            dan kalo aku masih boleh ada disamping kamu waktu hari itu datang,
+            aku bakal seneng banget. aku pengen nemenin kamu ngelewatin
+            banyak hal lagi, bikin lebih banyak cerita lagi, ketawa lebih banyak,
+            jalan lebih banyak, foto lebih banyak, dan punya banyak kenangan
+            yang nanti bisa kita inget sambil ketawa2 😭🤍
+        </p>
+
+        <p>
+            aku gak tau kedepannya bakal seperti apa.
+            aku gak bisa janji semuanya bakal selalu gampang.
+            tapi aku tau satu hal, aku sayang sama kamu dan aku bersyukur
+            banget pernah dipertemukan sama kamu.
+        </p>
+
+        <p>
+            jadi di hari spesial kamu ini, aku cuma mau bilang:
+            semoga kamu selalu bahagia. semoga kamu selalu sehat.
+            semoga kamu dikelilingi orang2 yang sayang sama kamu.
+            semoga semua doa yang kamu simpen pelan2 bisa terkabul.
+        </p>
+
+        <p>
+            jangan lupa juga buat sayang sama diri kamu sendiri yaa.
+            kamu berharga. kamu berarti. dan ada orang yang bener2 peduli
+            sama kamu, salah satunya aku 🤍
+        </p>
+
+        <p>
+            sekali lagi, happy 23rd birthday sayanggg 🥺🎂💜
+        </p>
+
+        <div class="divider">
+            💜 🤍 💜 🤍 💜
+        </div>
+
+        <p class="final">
+            i love you, Andrian 🤍<br>
+            more than you probably know.
+        </p>
+
+        <p class="center">
+            ♡
+        </p>
+
+    </div>
+
+    <div class="footer">
+        made with love, just for you 🤍
+    </div>
+
+</div>
+
+<script>
+
+/* tulisan pembuka */
+
+const text =
+"semoga di umur 23 ini semua hal baik datang ke kamu satu per satu... 🤍";
+
+let i = 0;
+
+function ketik(){
+
+    if(i < text.length){
+
+        document.getElementById("typing").innerHTML +=
+        text.charAt(i);
+
+        i++;
+
+        setTimeout(ketik,45);
+    }
+}
+
+ketik();
+
+
+/* buka surat */
+
+function bukaSurat(){
+
+    const surat = document.getElementById("surat");
+
+    surat.style.display = "block";
+
+    setTimeout(function(){
+
+        surat.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    },100);
+
+}
+
+
+/* love jatuh */
+
+const love = ["🤍","💜","♡","♥","💗"];
+
+for(let i=0;i<35;i++){
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+        love[Math.floor(Math.random()*love.length)];
+
+    heart.style.left =
+        Math.random()*100 + "vw";
+
+    heart.style.fontSize =
+        (12 + Math.random()*22) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random()*7) + "s";
+
+    heart.style.animationDelay =
+        Math.random()*5 + "s";
+
+    document.body.appendChild(heart);
+}
+
+
+/* sparkle */
+
+for(let i=0;i<18;i++){
+
+    let sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✦";
+
+    sparkle.style.left =
+        Math.random()*100 + "vw";
+
+    sparkle.style.top =
+        Math.random()*100 + "vh";
+
+    sparkle.style.fontSize =
+        (8 + Math.random()*12) + "px";
+
+    sparkle.style.animationDelay =
+        Math.random()*2 + "s";
+
+    document.body.appendChild(sparkle);
+}
+
+</script>
+
+</body>
+</html>
